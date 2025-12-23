@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Mobile 3D FPS (WebGL)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #020617;
+        overflow: hidden;
+        touch-action: none;
+      }
+    </style>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+
+    <div id="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="pill">HP: <span id="hp">100</span></div>
+        <div class="pill">Score: <span id="score">0</span></div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-pause" class="pill-btn" type="button" aria-label="Pause">⏸</button>
+      </div>
+      <div id="crosshair" aria-hidden="true"></div>
+    </div>
+
+    <div id="start" role="dialog" aria-modal="true">
+      <div class="start-card">
+        <div class="start-title">Mobile 3D FPS</div>
+        <div class="start-sub">
+          Move with the left joystick, look by dragging the right side, and tap Fire to shoot targets.
+        </div>
+        <div class="start-row">
+          <button id="btn-start" class="primary" type="button">Start</button>
+          <a class="secondary" href="/" aria-label="Back to portfolio">Back</a>
+        </div>
+        <div class="start-help">
+          Tip: landscape mode works best. Desktop: click canvas to lock mouse, use WASD + mouse.
+        </div>
+        <div id="webgl-warning" class="warn" hidden>
+          WebGL is not available in this browser/device.
+        </div>
+      </div>
+    </div>
+
+    <div id="controls" aria-hidden="true">
+      <div id="joystick" class="joy">
+        <div class="joy-base"></div>
+        <div class="joy-stick"></div>
+      </div>
+      <button id="btn-fire" class="action" type="button">Fire</button>
+      <button id="btn-jump" class="action ghost" type="button">Jump</button>
+    </div>
+
+    <!-- Three.js (older build for broader Android compatibility) -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="./game.js" defer></script>
+  </body>
+</html>
+
